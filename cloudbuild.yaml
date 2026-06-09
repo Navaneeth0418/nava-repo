@@ -22,3 +22,5 @@ steps:
       '--zone=asia-south1-a',
       '--container-image=asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:$BUILD_ID'
     ]
+options:
+  logging: CLOUD_LOGGING_ONLY
