@@ -1,0 +1,24 @@
+steps:
+  # Step 1: Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build', 
+      '-t', 'asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:$BUILD_ID', 
+      '-t', 'asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:latest', 
+      '.'
+    ]
+ 
+  # Step 2: Push the Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:$BUILD_ID']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:latest']
+ 
+  # Step 3: Deploy/Update the Compute Engine VM instance to run the new container
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: [
+      'compute', 'instances', 'update-container', 'cicd-vm-nava',
+      '--zone=asia-south1-a',
+      '--container-image=asia-south1-docker.pkg.dev/gcp-training-nava/bu-hands-on-nava/express-app:$BUILD_ID'
+    ]
