@@ -7,7 +7,7 @@ app.use(express.json());
 
 // Root route (GET request)
 app.get('/', (req, res) => {
-    res.send('Hello, World! Your Express server is running.');
+    res.send('Hello, World!I am not a good developer.');
 });
 
 // Example of an API route (POST request)
